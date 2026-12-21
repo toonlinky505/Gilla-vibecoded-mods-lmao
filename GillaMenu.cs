@@ -53,7 +53,7 @@ namespace GillaMenu
 
         bool _prevY, _prevClick;
         float _navLock, _lastCache;
-        static Font _font;
+        static UnityEngine.Font _font;
         MelonPreferences_Category _cfg;
         MelonPreferences_Entry<float> _eFly, _eArm, _eJump;
 
