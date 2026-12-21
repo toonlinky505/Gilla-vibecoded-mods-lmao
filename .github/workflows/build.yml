@@ -1,0 +1,32 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+      - name: project
+        run: |
+          cat > GillaMenu.csproj <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <TargetFramework>net6.0</TargetFramework>
+              <AssemblyName>GillaMenu</AssemblyName>
+              <LangVersion>latest</LangVersion>
+              <Nullable>disable</Nullable>
+              <DebugType>none</DebugType>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="LavaGang.MelonLoader" Version="0.7.3" PrivateAssets="all" />
+              <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" PrivateAssets="all" />
+            </ItemGroup>
+          </Project>
+          EOF
+      - run: dotnet build GillaMenu.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GillaMenu
+          path: out/GillaMenu.dll
